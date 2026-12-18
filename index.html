@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Adolyine Study Hub supports KNUST Biomedical Engineering students with study planning, progress tracking, and learning resources.">
+    <title>ASH | KNUST Biomedical Engineering</title>
+    <link rel="stylesheet" href="css/issak.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="brand" href="index.html" aria-label="Adolyine Study Hub home">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <strong>ASH <span class="brand-subtitle">KNUST Biomedical Engineering</span></strong>
+            </a>
+
+            <nav aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a class="nav-link active" href="index.html#dashboard"><span class="nav-icon" aria-hidden="true">⌂</span> Dashboard</a></li>
+                    <li><a class="nav-link" href="about.html"><span class="nav-icon" aria-hidden="true">▤</span> Learning Resources</a></li>
+                    <li><a class="nav-link" href="#about"><span class="nav-icon" aria-hidden="true">ⓘ</span> About ASH</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                Your learning journey, one focused session at a time. ADOLYINE got your back.
+            </div>
+        </aside>
+
+        <main class="dashboard" id="dashboard">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Adolyine Study Hub</p>
+                    <h1>Your study dashboard</h1>
+                    <p id="today-label">Plan your day and stay focused.</p>
+                </div>
+                <div class="profile">
+                    <div class="avatar" aria-hidden="true">BME</div>
+                    <span>KNUST BME</span>
+                </div>
+            </header>
+
+            <section class="welcome-banner" aria-labelledby="welcome-title">
+                <div>
+                    <p class="eyebrow">Welcome to Adolyine Study Hub</p>
+                    <h2 id="welcome-title">Akwaaba! Make today count.</h2>
+                    <p>A focused space for your Biomedical Engineering courses, study goals, and progress.</p>
+                </div>
+                <a class="banner-link" href="about.html">Explore learning resources <span aria-hidden="true">→</span></a>
+            </section>
+
+            <section class="stats" aria-label="Study summary">
+                <article class="stat-card">
+                    <div class="stat-icon" aria-hidden="true">✓</div>
+                    <div><strong class="stat-value" id="completed-stat">0</strong><span class="stat-label">Tasks completed</span></div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon" aria-hidden="true">◷</div>
+                    <div><strong class="stat-value" id="hours-stat">0h</strong><span class="stat-label">Hours studied</span></div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon" aria-hidden="true">▱</div>
+                    <div><strong class="stat-value" id="remaining-stat">0</strong><span class="stat-label">Tasks remaining</span></div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon" aria-hidden="true">★</div>
+                    <div><strong class="stat-value" id="streak-stat">0</strong><span class="stat-label">Day streak</span></div>
+                </article>
+            </section>
+
+            <div class="content-grid">
+                <div class="left-column">
+                    <section class="panel" id="courses">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Biomedical Engineering courses</h2>
+                                <p class="panel-subtitle">Level 100 Biomedical Engineering courses.</p>
+                            </div>
+                        </div>
+                        <div class="course-filters level-filter">
+                            <label for="course-year">Academic level</label>
+                            <select id="course-year">
+                                <option value="1">Level 100</option>
+                            </select>
+                        </div>
+                        <div class="course-list" id="course-list"></div>
+                    </section>
+
+                    <section class="panel" id="tasks">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Study tasks</h2>
+                                <p class="panel-subtitle">Break your coursework into manageable steps.</p>
+                            </div>
+                            <button class="text-button" id="clear-completed" type="button">Clear completed</button>
+                        </div>
+                        <form class="task-form" id="task-form">
+                            <div class="form-field task-name-field">
+                                <label for="task-name">Task</label>
+                                <input id="task-name" type="text" maxlength="80" placeholder="What do you need to study?" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="task-due">Due date</label>
+                                <input id="task-due" type="date" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="task-priority">Priority</label>
+                                <select id="task-priority">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                            <button class="primary-button task-submit" type="submit">Add task</button>
+                        </form>
+                        <div class="task-list" id="task-list"></div>
+                    </section>
+
+                    <section class="panel" id="sessions">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Log a study session</h2>
+                                <p class="panel-subtitle">Record your focused study time.</p>
+                            </div>
+                        </div>
+                        <form class="session-form" id="session-form">
+                            <div class="form-field">
+                                <label for="session-subject">Course or subject</label>
+                                <input id="session-subject" type="text" maxlength="50" placeholder="e.g. Human Anatomy" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="session-minutes">Minutes studied</label>
+                                <input id="session-minutes" type="number" min="1" max="1440" placeholder="Minutes" required>
+                            </div>
+                            <button class="primary-button session-submit" type="submit">Log session</button>
+                        </form>
+                    </section>
+                </div>
+
+                <div class="right-column">
+                    <section class="panel" id="progress">
+                        <div class="panel-heading"><h2>Task progress</h2></div>
+                        <div class="progress-ring-wrap">
+                            <div class="progress-ring" id="progress-ring" style="--progress: 0%;">
+                                <span><b id="progress-value">0%</b><small>completed</small></span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="panel" id="daily-goal">
+                        <div class="panel-heading">
+                            <div><h2>Daily study goal</h2><p class="panel-subtitle">Set a target and build a steady habit.</p></div>
+                        </div>
+                        <form class="goal-form" id="goal-form">
+                            <div class="form-field">
+                                <label for="goal-minutes">Target minutes per day</label>
+                                <input id="goal-minutes" type="number" min="1" max="1440" required>
+                            </div>
+                            <button class="primary-button" type="submit">Save goal</button>
+                        </form>
+                        <p class="goal-summary" id="goal-summary" aria-live="polite"></p>
+                        <div class="goal-track" role="progressbar" id="goal-progress" aria-label="Daily study goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <div class="goal-fill" id="goal-fill"></div>
+                        </div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-heading"><h2>Weekly study</h2></div>
+                        <div class="bars" id="weekly-bars" aria-label="Study minutes over the last seven days"></div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-heading"><h2>Subject progress</h2></div>
+                        <div class="subject-list" id="subject-list"></div>
+                    </section>
+                </div>
+            </div>
+
+            <section class="panel about-panel" id="about">
+                <p class="eyebrow">About the hub</p>
+                <h2>Built for KNUST Biomedical Engineering students</h2>
+                <p>Adolyine Study Hub (ASH) helps Level 100 Biomedical Engineering students find learning materials, organize academic resources, monitor progress, and keep track of study hours and daily goals.</p>
+                <a class="inline-link" href="about.html">Browse learning resources <span aria-hidden="true">→</span></a>
+            </section>
+
+            <footer class="site-footer">
+                <p>Adolyine Study Hub · KNUST Biomedical Engineering</p>
+            </footer>
+        </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/app.js"></script>
+</body>
+</html>

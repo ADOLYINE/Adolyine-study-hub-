@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find textbooks, lecture notes, past examination questions, and educational videos for KNUST Biomedical Engineering.">
+    <title>Learning Resources | ASH</title>
+    <link rel="stylesheet" href="css/issak.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="brand" href="index.html" aria-label="Adolyine Study Hub home">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <strong>ASH <span class="brand-subtitle">KNUST Biomedical Engineering</span></strong>
+            </a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a class="nav-link" href="index.html#dashboard"><span class="nav-icon" aria-hidden="true">⌂</span> Dashboard</a></li>
+                    <li><a class="nav-link active" href="about.html" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span> Learning Resources</a></li>
+                    <li><a class="nav-link" href="index.html#about"><span class="nav-icon" aria-hidden="true">ⓘ</span> About ASH</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">Find a resource, make a plan, and keep moving forward.</div>
+        </aside>
+
+        <main class="dashboard resources-main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">ASH learning library</p>
+                    <h1>Learning resources</h1>
+                    <p>Explore study materials selected for Biomedical Engineering Level 100.</p>
+                </div>
+                <a class="primary-button topbar-button" href="index.html#dashboard">Back to dashboard</a>
+            </header>
+
+            <section class="welcome-banner resource-banner" aria-labelledby="resources-intro">
+                <div>
+                    <p class="eyebrow">Your next study session starts here</p>
+                    <h2 id="resources-intro">Find materials for your course and level.</h2>
+                    <p>Browse textbooks, lecture notes, past-question searches, and educational videos. Use the filters to narrow the list.</p>
+                </div>
+            </section>
+
+            <section class="panel library-panel" aria-labelledby="library-title">
+                <div class="panel-heading">
+                    <div><h2 id="library-title">Resource library</h2><p class="panel-subtitle">Search by course and material type; review results against your course outline.</p></div>
+                </div>
+                <form class="resource-filters" id="resource-filter-form">
+                    <div class="form-field">
+                        <label for="resource-search">Search resources</label>
+                        <input id="resource-search" type="search" placeholder="Search by course code, title, or topic">
+                    </div>
+                    <div class="form-field">
+                        <label for="resource-course">Level 100 course</label>
+                        <select id="resource-course">
+                            <option value="all">All Level 100 courses</option>
+                            <option value="BME 161">BME 161 · Cell Biology</option>
+                            <option value="ME 161 153">ME 161 153 · Basic Mechanics</option>
+                            <option value="COE 181">COE 181 · Applied Electricity</option>
+                            <option value="COE 153">COE 153 · Engineering Technology</option>
+                            <option value="CHE 151">CHE 151 · General Chemistry</option>
+                            <option value="ENGL 157">ENGL 157 · Communication Skills 1</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="resource-type">Material type</label>
+                        <select id="resource-type">
+                            <option value="all">All materials</option>
+                            <option value="textbook">Textbooks</option>
+                            <option value="notes">Lecture notes</option>
+                            <option value="past-questions">Past questions</option>
+                            <option value="video">Videos</option>
+                        </select>
+                    </div>
+                </form>
+
+                <p class="resource-count" id="resource-count" aria-live="polite"></p>
+                <div class="resource-grid" id="resource-list"></div>
+                <p class="empty-state resource-empty" id="resource-empty" hidden>No resources match those filters. Try another search or selection.</p>
+            </section>
+
+            <section class="resource-note">
+                <h2>Need to get back to planning?</h2>
+                <p>Use your dashboard to set daily study goals, record study hours, and keep track of coursework.</p>
+                <a class="inline-link" href="index.html#dashboard">Open your dashboard <span aria-hidden="true">→</span></a>
+            </section>
+            <footer class="site-footer"><p>Adolyine Study Hub · KNUST Biomedical Engineering</p></footer>
+        </main>
+    </div>
+    <script src="js/resources.js"></script>
+</body>
+</html>
