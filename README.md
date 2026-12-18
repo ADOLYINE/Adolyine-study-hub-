@@ -1,2 +1,2 @@
 # Adolyine-study-hub-
-students study hub for Biomedical engineering level 100 students at KNUST
+A student learning and study-tracking platform providing academic resources for Biomedical Engineering level 100 students at KNUST.
